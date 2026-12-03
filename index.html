@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dena Ramadhani Putra | IT Support & General Affair | Web Developer</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon Profesional -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#040b1a',
+                            900: '#081430',
+                            800: '#0f224f',
+                            700: '#173373',
+                            600: '#1e40af',
+                        },
+                        emerald: {
+                            450: '#10b981',
+                            550: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles & Animations */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Subtle Grid Background Pattern */
+        .bg-grid-pattern {
+            background-size: 32px 32px;
+            background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+        }
+        .dark .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+        }
+
+        /* Flowchart Node Hover */
+        .flow-node {
+            transition: all 0.25s ease;
+        }
+        .flow-node:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-300 bg-grid-pattern selection:bg-emerald-500 selection:text-white">
+
+    <!-- ==================== 1. HEADER & NAVIGASI ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/80 dark:bg-navy-950/80 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Brand / Logo -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-800 to-blue-700 dark:from-emerald-500 dark:to-cyan-600 flex items-center justify-center text-white font-display font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+                        DR
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white leading-none">
+                            Dena Ramadhani Putra
+                        </span>
+                        <span class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 mt-1">
+                            IT &bull; GA &bull; Web Dev
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+                    <a href="#profil" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60 transition-colors">Profil</a>
+                    <a href="#pengalaman" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60 transition-colors">Pengalaman</a>
+                    <a href="#proyek" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60 transition-colors">Proyek</a>
+                    <a href="#keahlian" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60 transition-colors">Keahlian</a>
+                    <a href="#pendidikan" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60 transition-colors">Pendidikan & Sertifikasi</a>
+                    <a href="#kontak" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-800 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/60 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Action Buttons (Dark/Light Toggle & Mobile Menu) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="theme-toggle" aria-label="Toggle Dark/Light Mode" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 transition-colors border border-slate-200 dark:border-slate-700">
+                        <i id="theme-icon" class="fa-solid fa-moon text-base"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Buka Menu Navigasi" class="lg:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-navy-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-1 shadow-xl">
+            <a href="#profil" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Profil Singkat</a>
+            <a href="#pengalaman" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Pengalaman Kerja & Magang</a>
+            <a href="#proyek" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Proyek Unggulan (POS Warung)</a>
+            <a href="#keahlian" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Keahlian</a>
+            <a href="#pendidikan" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Pendidikan & Sertifikasi</a>
+            <a href="#kontak" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-emerald-600 dark:text-emerald-400 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Hubungi Saya</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="hero" class="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
+        <!-- Decorative Ambient Glows -->
+        <div class="absolute top-20 -left-24 w-80 h-80 bg-blue-600/15 dark:bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 -right-24 w-96 h-96 bg-emerald-500/15 dark:bg-emerald-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Column: Intro Text -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <!-- Badge Status -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 dark:bg-navy-800/90 border border-blue-200 dark:border-blue-700/60 text-navy-800 dark:text-cyan-300 text-xs sm:text-sm font-semibold shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Tersedia untuk Peluang Profesional & Kolaborasi
+                    </div>
+
+                    <div class="space-y-3">
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                            Dena Ramadhani <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-indigo-600 to-emerald-500 dark:from-cyan-400 dark:via-blue-400 dark:to-emerald-400">Putra</span>
+                        </h1>
+                        <p class="text-base sm:text-xl font-bold text-emerald-600 dark:text-emerald-400 tracking-wide">
+                            IT Support &amp; General Affair &nbsp;|&nbsp; Web Developer &nbsp;|&nbsp; Entrepreneur
+                        </p>
+                    </div>
+
+                    <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Lulusan Teknik Informatika Universitas Mercu Buana dengan pengalaman lintas bidang mulai dari <strong class="text-slate-900 dark:text-white font-semibold">IT Helpdesk</strong>, pengembangan aplikasi web (<strong class="text-slate-900 dark:text-white font-semibold">PHP/Laravel</strong>), operasional kantor <strong class="text-slate-900 dark:text-white font-semibold">General Affair</strong>, event berskala internasional (<strong class="text-slate-900 dark:text-white font-semibold">Formula E Jakarta E-Prix</strong>), hingga kewirausahaan UMKM.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+                        <a href="#proyek" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-navy-800 to-blue-700 hover:from-navy-700 hover:to-blue-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-900/20 flex items-center gap-2.5 transition-all hover:-translate-y-0.5">
+                            <i class="fa-solid fa-laptop-code"></i>
+                            Lihat Proyek
+                        </a>
+                        <a href="#kontak" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-emerald-500/20 flex items-center gap-2.5 transition-all hover:-translate-y-0.5">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Hubungi Saya
+                        </a>
+                        <button onclick="openCvModal()" class="px-5 py-3.5 rounded-xl bg-white dark:bg-slate-800/90 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-semibold text-sm sm:text-base border border-slate-300 dark:border-slate-700 shadow-sm flex items-center gap-2 transition-all hover:-translate-y-0.5">
+                            <i class="fa-solid fa-file-lines text-blue-600 dark:text-cyan-400"></i>
+                            Ringkasan CV
+                        </button>
+                    </div>
+
+                    <!-- Quick Credential Pills -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-certificate text-emerald-500"></i> Tersertifikasi BNSP Software Engineer</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-graduation-cap text-blue-500"></i> S1 Teknik Informatika UMB</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Profile Card Visual -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm">
+                        <!-- Decorative Backdrop Card -->
+                        <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-blue-700 via-cyan-500 to-emerald-500 opacity-30 blur-lg"></div>
+                        
+                        <div class="relative rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-5 shadow-2xl">
+                            <!-- Formal Portrait Frame (Royal Blue Studio Vibe matching formal photo) -->
+                            <div class="relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#071996] to-[#040f63] aspect-[4/4.5] flex flex-col items-center justify-end border border-blue-800/50 shadow-inner">
+                                <!-- Subtle studio lighting effect -->
+                                <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(59,130,246,0.35),transparent_70%)]"></div>
+                                
+                                <!-- Custom Stylized Formal Avatar / SVG Portrait Representation -->
+                                <svg viewBox="0 0 320 350" class="w-full h-full object-cover relative z-10" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="suitGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#1e293b"/>
+                                            <stop offset="100%" stop-color="#090d16"/>
+                                        </linearGradient>
+                                        <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#eab696"/>
+                                            <stop offset="100%" stop-color="#d49876"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Shoulders & Black Suit -->
+                                    <path d="M35 350 C35 275, 85 245, 160 245 C235 245, 285 275, 285 350 Z" fill="url(#suitGrad)"/>
+                                    <!-- White Dress Shirt -->
+                                    <polygon points="122,245 160,340 198,245" fill="#f8fafc"/>
+                                    <!-- Shirt Collar -->
+                                    <polygon points="122,245 148,275 160,256" fill="#e2e8f0"/>
+                                    <polygon points="198,245 172,275 160,256" fill="#e2e8f0"/>
+                                    <!-- Charcoal Patterned Tie -->
+                                    <polygon points="150,256 170,256 165,272 155,272" fill="#1e293b"/>
+                                    <polygon points="155,272 165,272 172,345 160,350 148,345" fill="#111827"/>
+                                    <path d="M155 290 L165 296 M153 310 L167 316 M151 330 L169 336" stroke="#64748b" stroke-width="1.5"/>
+                                    <!-- Neck -->
+                                    <rect x="138" y="195" width="44" height="55" rx="14" fill="url(#skinGrad)"/>
+                                    <!-- Face -->
+                                    <path d="M104 128 C104 75, 216 75, 216 128 C216 185, 192 215, 160 215 C128 215, 104 185, 104 128 Z" fill="url(#skinGrad)"/>
+                                    <!-- Hair (Neat Side Part) -->
+                                    <path d="M100 132 C94 82, 128 52, 174 56 C206 59, 224 85, 218 132 C214 108, 202 92, 162 90 C128 88, 110 105, 100 132 Z" fill="#18181b"/>
+                                    <!-- Eyebrows & Eyes -->
+                                    <path d="M124 124 Q138 119 148 124" stroke="#27272a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                    <path d="M172 124 Q182 119 196 124" stroke="#27272a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                    <circle cx="137" cy="135" r="4.5" fill="#18181b"/>
+                                    <circle cx="183" cy="135" r="4.5" fill="#18181b"/>
+                                    <circle cx="138.5" cy="133.5" r="1.3" fill="#ffffff"/>
+                                    <circle cx="184.5" cy="133.5" r="1.3" fill="#ffffff"/>
+                                    <!-- Nose & Confident Smile -->
+                                    <path d="M160 136 L156 158 L164 160" stroke="#b87b59" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                                    <path d="M143 178 Q160 189 177 178" stroke="#9f5848" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+                                </svg>
+
+                                <!-- Overlay Tag -->
+                                <div class="absolute bottom-3 left-3 right-3 z-20 bg-navy-950/85 backdrop-blur-md border border-white/15 rounded-xl p-3 flex items-center justify-between text-white">
+                                    <div>
+                                        <p class="text-xs text-cyan-300 font-medium">Lulusan Teknik Informatika</p>
+                                        <p class="text-sm font-bold">Universitas Mercu Buana</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+                                        BNSP
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Mini Status Footer -->
+                            <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+                                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                                    <span class="block text-xs text-slate-500 dark:text-slate-400">Fokus 1</span>
+                                    <span class="text-xs font-bold text-slate-800 dark:text-white">IT & Web</span>
+                                </div>
+                                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                                    <span class="block text-xs text-slate-500 dark:text-slate-400">Fokus 2</span>
+                                    <span class="text-xs font-bold text-slate-800 dark:text-white">General Affair</span>
+                                </div>
+                                <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+                                    <span class="block text-xs text-slate-500 dark:text-slate-400">Fokus 3</span>
+                                    <span class="text-xs font-bold text-slate-800 dark:text-white">UMKM / POS</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. PROFIL SINGKAT & HIGHLIGHT STATISTIK ==================== -->
+    <section id="profil" class="py-16 md:py-24 bg-white dark:bg-navy-900/50 border-y border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal max-w-3xl mx-auto text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Tentang Saya</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">Profil Singkat &amp; Nilai Profesional</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Deskripsi Lengkap -->
+                <div class="reveal lg:col-span-7 bg-slate-50 dark:bg-navy-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-cyan-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Kombinasi Teknis, Operasional &amp; Bisnis</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Adaptif, terstruktur, dan berorientasi pada solusi</p>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+                            Saya adalah mahasiswa/lulusan <strong>Teknik Informatika dari Universitas Mercu Buana</strong>. Latar belakang saya mencakup spektrum yang beragam, mulai dari urusan teknis seperti <strong>IT Helpdesk</strong> dan <strong>pengembangan aplikasi berbasis web</strong>, hingga operasional kantor pada bagian <strong>General Affair</strong> dan kewirausahaan.
+                        </p>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+                            Saya terbiasa bekerja secara terstruktur di lingkungan perusahaan yang dinamis, terlibat langsung dalam operasional dan keselamatan lintasan pada ajang motorsport berskala internasional (<strong>ABB FIA Formula E World Championship</strong>), hingga merintis produk dan sistem operasional bisnis UMKM secara mandiri dari nol.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-200">
+                            <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                            <span>Problem Solver IT</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-200">
+                            <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                            <span>Tertib Administrasi &amp; GA</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-200">
+                            <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                            <span>Inisiatif Kewirausahaan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlight Statistik Interaktif -->
+                <div class="reveal lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                    <!-- Stat Card 1 -->
+                    <div onclick="showCertDetail('bnsp')" class="cursor-pointer group bg-gradient-to-br from-navy-800 to-blue-900 text-white rounded-2xl p-5 border border-blue-700/50 shadow-md hover:shadow-xl transition-all hover:-translate-y-1 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-cyan-300">Sertifikasi Nasional</span>
+                            <h4 class="text-lg font-bold mt-1">BNSP Software Engineer</h4>
+                            <p class="text-xs text-blue-200 mt-1">Perekayasa Perangkat Lunak (Klik detail)</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-2xl text-emerald-400 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stat Card 2 -->
+                    <div onclick="showCertDetail('fe2025')" class="cursor-pointer group bg-slate-50 dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/60 transition-all hover:-translate-y-1 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Event Internasional</span>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">2x Formula E Jakarta E-Prix</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Marshall &amp; Track Intervention (2023 &amp; 2025)</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-flag-checkered"></i>
+                        </div>
+                    </div>
+
+                    <!-- Stat Card 3 -->
+                    <div class="sm:col-span-2 lg:col-span-1 bg-slate-50 dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-blue-500/60 transition-all hover:-translate-y-1 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-cyan-400">Pengalaman Korporat</span>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">PT. SCM Tbk &amp; PT. Kasakata Kimia</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">IT Helpdesk Support &amp; General Affair</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. PENGALAMAN KERJA & MAGANG (TIMELINE) ==================== -->
+    <section id="pengalaman" class="py-16 md:py-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Rekam Jejak</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">Pengalaman Kerja &amp; Magang</h2>
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">Perjalanan karier di bidang dukungan IT perusahaan, operasional General Affair, dan ajang internasional.</p>
+            </div>
+
+            <!-- Interactive Timeline Container -->
+            <div class="relative border-l-2 border-blue-200 dark:border-slate-700 ml-4 md:ml-8 space-y-10">
+                
+                <!-- Item 1: Agustus 2026 – Februari 2027 -->
+                <div class="reveal relative pl-8 md:pl-12 group">
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-emerald-500 border-4 border-white dark:border-navy-950 shadow-md group-hover:scale-125 transition-transform"></span>
+                    <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                                <i class="fa-regular fa-calendar"></i> Agustus 2026 – Februari 2027
+                            </span>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                General Affair
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">General Affair (Intern)</h3>
+                        <p class="text-sm font-semibold text-blue-700 dark:text-cyan-400 mt-0.5">PT. Kasakata Kimia</p>
+                        <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li>Mengelola pemeliharaan fasilitas perkantoran, inventaris aset, serta kebutuhan operasional harian perusahaan.</li>
+                            <li>Melakukan pencatatan administrasi perkantoran, dokumentasi operasional, dan koordinasi vendor secara terstruktur.</li>
+                            <li>Mendukung kelancaran lingkungan kerja yang aman, tertib, dan efisien bagi seluruh divisi.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item 2: 2023 & 2025 Formula E -->
+                <div class="reveal relative pl-8 md:pl-12 group">
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-blue-600 border-4 border-white dark:border-navy-950 shadow-md group-hover:scale-125 transition-transform"></span>
+                    <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-500/10 text-blue-700 dark:text-cyan-300 border border-blue-500/20">
+                                <i class="fa-regular fa-calendar"></i> 2023 &amp; 2025
+                            </span>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                Event Internasional FIA
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Track / Marshall Event Formula E (Jakarta E-Prix)</h3>
+                        <p class="text-sm font-semibold text-blue-700 dark:text-cyan-400 mt-0.5">ABB FIA Formula E World Championship — Ikatan Motor Indonesia (IMI)</p>
+                        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                                <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 block">21 Juni 2025 (Season 11 Round 12)</span>
+                                <span class="text-sm font-bold text-slate-800 dark:text-white">Track Intervention Marshall</span>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Bertanggung jawab atas kesiapsiagaan keselamatan lintasan, respon cepat insiden trek, dan koordinasi teknis balapan Sarinah Jakarta E-Prix.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                                <span class="text-xs font-bold text-blue-600 dark:text-cyan-400 block">3–4 Juni 2023 (Season 9 Round 10 &amp; 11)</span>
+                                <span class="text-sm font-bold text-slate-800 dark:text-white">Photograph Marshall</span>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Mengawasi kepatuhan prosedur keselamatan area lintasan bagi fotografer media internasional selama sesi balap berlangsung.</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <button onclick="showCertDetail('fe2025')" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+                                <i class="fa-solid fa-eye"></i> Lihat Sertifikat 2025
+                            </button>
+                            <span class="text-slate-300 dark:text-slate-700">|</span>
+                            <button onclick="showCertDetail('fe2023')" class="text-xs font-semibold text-blue-600 dark:text-cyan-400 hover:underline flex items-center gap-1">
+                                <i class="fa-solid fa-eye"></i> Lihat Sertifikat 2023
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3: Februari – Juni 2024 PT SCM -->
+                <div class="reveal relative pl-8 md:pl-12 group">
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-indigo-600 border-4 border-white dark:border-navy-950 shadow-md group-hover:scale-125 transition-transform"></span>
+                    <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
+                                <i class="fa-regular fa-calendar"></i> 16 Februari – 30 Juni 2024
+                            </span>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                MSIB Angkatan 5 / SAIL Batch 5
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">IT Helpdesk Support (Intern)</h3>
+                        <p class="text-sm font-semibold text-blue-700 dark:text-cyan-400 mt-0.5">PT. Surya Citra Media, Tbk (SCM)</p>
+                        <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li>Memberikan dukungan teknis (IT Helpdesk &amp; Troubleshooting) perangkat keras, perangkat lunak, dan konektivitas jaringan untuk karyawan perusahaan media.</li>
+                            <li>Melakukan instalasi sistem operasi, konfigurasi standar workstation, serta pencatatan tiket layanan IT.</li>
+                            <li>Menyelesaikan program Magang dan Studi Independen Bersertifikat (MSIB) Kampus Merdeka dengan predikat tuntas.</li>
+                        </ul>
+                        <div class="mt-4">
+                            <button onclick="showCertDetail('msib')" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+                                <i class="fa-solid fa-eye"></i> Lihat Sertifikat MSIB SCM
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. PROYEK UNGGULAN (POS WARUNG + INTERACTIVE DEMO & FLOWCHART) ==================== -->
+    <section id="proyek" class="py-16 md:py-24 bg-white dark:bg-navy-900/50 border-y border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Karya &amp; Pengembangan Sistem</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">Proyek Unggulan: POS Warung</h2>
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
+                    Aplikasi Kasir Prototype berbasis web untuk membantu pelaku UMKM mendigitalisasi pencatatan transaksi penjualan dan pengendalian stok barang.
+                </p>
+            </div>
+
+            <!-- Main Project Card -->
+            <div class="reveal bg-slate-50 dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
+                <!-- Top Project Header & Tab Switcher -->
+                <div class="p-6 sm:p-8 border-b border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold">PHP / Laravel</span>
+                            <span class="px-3 py-1 rounded-lg bg-blue-500/15 text-blue-700 dark:text-cyan-300 text-xs font-bold">Sistem POS UMKM</span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">Database Relasional</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white">Aplikasi Kasir Prototype untuk UMKM ("POS Warung")</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Didesain dengan antarmuka yang bersih, kontras tinggi, dan ramah pengguna agar mudah dioperasikan pemilik usaha kecil tanpa latar belakang teknis. Dilengkapi manajemen produk, pemantauan stok otomatis, validasi pembayaran, laporan harian, serta cetak struk.
+                        </p>
+                    </div>
+
+                    <!-- Interactive View Switcher -->
+                    <div class="flex flex-wrap gap-2 bg-slate-200/80 dark:bg-slate-800 p-1.5 rounded-2xl self-start">
+                        <button onclick="switchProjectTab('preview')" id="tab-btn-preview" class="proj-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-navy-800 text-navy-900 dark:text-white shadow-sm transition-all">
+                            <i class="fa-solid fa-desktop mr-1.5 text-emerald-500"></i> Simulasi POS Interaktif
+                        </button>
+                        <button onclick="switchProjectTab('flowchart')" id="tab-btn-flowchart" class="proj-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+                            <i class="fa-solid fa-diagram-project mr-1.5 text-blue-500"></i> Flowchart Sistem Kasir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 1: SIMULASI MINI POS WARUNG (Mencerminkan UI Dashboard & Kasir dari Slide) -->
+                <div id="proj-content-preview" class="p-6 sm:p-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Mini POS Dashboard Mockup (Left 7 cols) -->
+                        <div class="lg:col-span-7 rounded-2xl bg-[#09111e] text-slate-100 border border-slate-700/80 overflow-hidden shadow-2xl">
+                            <!-- Browser Top Bar -->
+                            <div class="bg-[#0f172a] px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                    <span class="ml-3 px-3 py-0.5 rounded bg-slate-800 text-[11px] text-slate-400 font-mono">kasir.test/dashboard</span>
+                                </div>
+                                <span class="text-[11px] text-emerald-400 font-semibold">POS Warung v1.0</span>
+                            </div>
+
+                            <!-- Dashboard Layout Inside Mockup -->
+                            <div class="grid grid-cols-12">
+                                <!-- Sidebar Mockup -->
+                                <div class="col-span-4 sm:col-span-3 bg-[#060c17] p-3 border-r border-slate-800/80 hidden sm:flex flex-col justify-between min-h-[360px]">
+                                    <div class="space-y-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-7 h-7 rounded-lg bg-emerald-500 text-navy-950 font-extrabold flex items-center justify-center text-xs">P</div>
+                                            <div>
+                                                <p class="text-xs font-bold leading-none">POS Warung</p>
+                                                <p class="text-[10px] text-slate-400">Sistem Kasir</p>
+                                            </div>
+                                        </div>
+                                        <div class="space-y-1 text-[11px]">
+                                            <p class="text-[9px] uppercase tracking-wider text-slate-500 px-2">Utama</p>
+                                            <div class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 font-semibold flex items-center justify-between">
+                                                <span>Dashboard</span>
+                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                            </div>
+                                            <p class="text-[9px] uppercase tracking-wider text-slate-500 px-2 pt-2">Penjualan</p>
+                                            <div class="px-2.5 py-1 text-slate-400">Kasir</div>
+                                            <div class="px-2.5 py-1 text-slate-400">Riwayat Transaksi</div>
+                                            <div class="px-2.5 py-1 text-slate-400">Retur Barang</div>
+                                            <p class="text-[9px] uppercase tracking-wider text-slate-500 px-2 pt-2">Master Data</p>
+                                            <div class="px-2.5 py-1 text-slate-400">Produk / Barang</div>
+                                            <div class="px-2.5 py-1 text-slate-400">Kategori &amp; Satuan</div>
+                                        </div>
+                                    </div>
+                                    <div class="pt-3 border-t border-slate-800 text-[10px]">
+                                        <p class="font-bold text-slate-200">dena</p>
+                                        <p class="text-slate-500 truncate">denaaja@example.com</p>
+                                    </div>
+                                </div>
+
+                                <!-- Main Content Mockup -->
+                                <div class="col-span-12 sm:col-span-9 bg-slate-100 text-slate-800 p-4 space-y-3">
+                                    <!-- Welcome Banner -->
+                                    <div class="rounded-xl bg-[#071021] text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                        <div>
+                                            <span class="text-[11px] text-emerald-400 font-semibold">Selamat pagi, dena</span>
+                                            <h4 class="text-sm sm:text-base font-bold mt-0.5">Siap melayani pelanggan hari ini?</h4>
+                                            <p class="text-[11px] text-slate-400">Mulai transaksi baru atau cek kondisi stok tokomu.</p>
+                                        </div>
+                                        <span class="px-3 py-1.5 rounded-lg bg-emerald-500 text-navy-950 font-bold text-xs self-start sm:self-center">
+                                            + Buka kasir
+                                        </span>
+                                    </div>
+
+                                    <!-- Live Interactive Stats Cards -->
+                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                        <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+                                            <span class="text-[10px] text-slate-500 block">Penjualan hari ini</span>
+                                            <span id="pos-stat-sales" class="text-sm font-extrabold text-slate-900 mt-1 block">Rp 25.000</span>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+                                            <span class="text-[10px] text-slate-500 block">Transaksi hari ini</span>
+                                            <span id="pos-stat-trx" class="text-sm font-extrabold text-slate-900 mt-1 block">1</span>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+                                            <span class="text-[10px] text-slate-500 block">Produk aktif</span>
+                                            <span class="text-sm font-extrabold text-slate-900 mt-1 block">3</span>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+                                            <span class="text-[10px] text-slate-500 block">Stok menipis</span>
+                                            <span id="pos-stat-low" class="text-sm font-extrabold text-emerald-600 mt-1 block">0</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Recent Transactions Table -->
+                                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="text-xs font-bold text-slate-800">Transaksi terbaru</span>
+                                            <span class="text-[10px] text-emerald-600 font-semibold">Realtime Sync</span>
+                                        </div>
+                                        <div class="overflow-x-auto">
+                                            <table class="w-full text-left text-[11px]">
+                                                <thead>
+                                                    <tr class="text-slate-400 border-b border-slate-100">
+                                                        <th class="pb-1.5">NOMOR TRANSAKSI</th>
+                                                        <th class="pb-1.5">PEMBAYARAN</th>
+                                                        <th class="pb-1.5 text-right">TOTAL</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="pos-trx-table" class="divide-y divide-slate-100">
+                                                    <tr>
+                                                        <td class="py-1.5 font-mono text-slate-700">INV-20261201-090318-AZZS</td>
+                                                        <td class="py-1.5 text-slate-600">Tunai</td>
+                                                        <td class="py-1.5 font-bold text-right text-slate-900">Rp 25.000</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Mini Kasir Simulator (Right 5 cols) -->
+                        <div class="lg:col-span-5 bg-white dark:bg-slate-800/70 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <h4 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-cash-register text-emerald-500"></i> Coba Simulasi Kasir
+                                    </h4>
+                                    <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold">Live Demo</span>
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+                                    Klik produk di bawah untuk menambahkan ke keranjang, masukkan uang bayar, dan uji validasi sistem POS Warung:
+                                </p>
+
+                                <!-- Product Quick Buttons -->
+                                <div id="pos-products-list" class="grid grid-cols-1 gap-2 mb-4">
+                                    <!-- Populated by JS -->
+                                </div>
+
+                                <!-- Cart Summary -->
+                                <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-700 space-y-2">
+                                    <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400">
+                                        <span>Item di Keranjang:</span>
+                                        <span id="pos-cart-count" class="font-bold text-slate-800 dark:text-white">0 item</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm font-bold text-slate-900 dark:text-white">
+                                        <span>Total Tagihan:</span>
+                                        <span id="pos-cart-total" class="text-emerald-600 dark:text-emerald-400">Rp 0</span>
+                                    </div>
+                                    <div class="pt-1">
+                                        <label for="pos-cash-input" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Nominal Uang Tunai (Rp)</label>
+                                        <input type="number" id="pos-cash-input" placeholder="Contoh: 50000" class="w-full px-3 py-2 rounded-lg text-sm bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    </div>
+                                </div>
+
+                                <!-- Feedback Message Box (No alert()) -->
+                                <div id="pos-feedback" class="hidden mt-3 p-3 rounded-xl text-xs font-medium"></div>
+                            </div>
+
+                            <div class="mt-4 flex gap-2">
+                                <button onclick="resetPosCart()" class="px-3.5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors">
+                                    Reset
+                                </button>
+                                <button onclick="processPosCheckout()" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-md transition-colors flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-receipt"></i> Konfirmasi Pembayaran
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: INTERACTIVE FLOWCHART SISTEM KASIR (Dari Slide 4 Portofolio) -->
+                <div id="proj-content-flowchart" class="hidden p-6 sm:p-8">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="text-center mb-6">
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white">Alur Logika Transaksi Sistem POS Warung</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Klik pada setiap tahapan flowchart untuk melihat penjelasan teknis validasi sistem &amp; database.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                            <!-- Flowchart Visual Nodes (7 cols) -->
+                            <div class="md:col-span-7 flex flex-col items-center space-y-2.5 bg-slate-900 p-6 rounded-2xl border border-slate-800 text-white">
+                                <button onclick="selectFlowStep(0)" class="flow-node w-full max-w-xs py-2.5 px-4 rounded-full bg-slate-800 border border-slate-600 text-xs font-semibold text-center hover:border-emerald-400">
+                                    1. Kasir Buka Menu Kasir
+                                </button>
+                                <i class="fa-solid fa-arrow-down text-slate-500 text-xs"></i>
+                                
+                                <button onclick="selectFlowStep(1)" class="flow-node w-full max-w-xs py-2.5 px-4 rounded-lg bg-slate-800 border border-slate-600 text-xs font-semibold text-center hover:border-emerald-400">
+                                    2. Scan Barcode / Cari Produk &amp; Masuk Keranjang
+                                </button>
+                                <i class="fa-solid fa-arrow-down text-slate-500 text-xs"></i>
+
+                                <button onclick="selectFlowStep(2)" class="flow-node w-full max-w-xs py-2.5 px-4 rounded-lg bg-slate-800 border border-slate-600 text-xs font-semibold text-center hover:border-emerald-400">
+                                    3. Ubah Kuantitas &amp; Klik Tombol 'Bayar'
+                                </button>
+                                <i class="fa-solid fa-arrow-down text-slate-500 text-xs"></i>
+
+                                <button onclick="selectFlowStep(3)" class="flow-node w-full max-w-xs py-2.5 px-4 rounded-lg bg-slate-800 border border-slate-600 text-xs font-semibold text-center hover:border-emerald-400">
+                                    4. Input Nominal Uang &amp; Metode Pembayaran
+                                </button>
+                                <i class="fa-solid fa-arrow-down text-slate-500 text-xs"></i>
+
+                                <!-- Decision Node -->
+                                <button onclick="selectFlowStep(4)" class="flow-node w-full max-w-xs py-3 px-4 rounded-xl bg-amber-500/15 border-2 border-amber-400/70 text-amber-200 text-xs font-bold text-center">
+                                    <i class="fa-solid fa-code-branch mr-1"></i> 5. Validasi Sistem: Stok Cukup &amp; Uang Cukup?
+                                </button>
+
+                                <!-- Branching Outputs -->
+                                <div class="w-full max-w-sm grid grid-cols-2 gap-3 pt-2">
+                                    <button onclick="selectFlowStep(5)" class="flow-node p-2.5 rounded-lg bg-rose-500/15 border border-rose-500/50 text-rose-300 text-[11px] font-semibold text-center">
+                                        <span class="block font-bold uppercase text-[10px] text-rose-400 mb-0.5">Jika TIDAK</span>
+                                        Tampilkan Pesan Error &amp; Kembali Input
+                                    </button>
+                                    <button onclick="selectFlowStep(6)" class="flow-node p-2.5 rounded-lg bg-emerald-500/15 border border-emerald-500/50 text-emerald-300 text-[11px] font-semibold text-center">
+                                        <span class="block font-bold uppercase text-[10px] text-emerald-400 mb-0.5">Jika YA</span>
+                                        Simpan Transaksi &amp; Snapshot Harga
+                                    </button>
+                                </div>
+                                <i class="fa-solid fa-arrow-down text-emerald-500 text-xs"></i>
+
+                                <button onclick="selectFlowStep(7)" class="flow-node w-full max-w-xs py-2.5 px-4 rounded-lg bg-emerald-600/25 border border-emerald-400 text-emerald-200 text-xs font-bold text-center">
+                                    6. Kurangi Stok, Catat Mutasi &amp; Cetak Struk
+                                </button>
+                            </div>
+
+                            <!-- Flowchart Step Detail Box (5 cols) -->
+                            <div class="md:col-span-5 bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm sticky top-24">
+                                <span id="flow-detail-badge" class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold mb-3">
+                                    Tahap 5 — Validasi Inti
+                                </span>
+                                <h5 id="flow-detail-title" class="text-lg font-bold text-slate-900 dark:text-white">
+                                    Validasi Sistem: Stok Cukup &amp; Uang Cukup?
+                                </h5>
+                                <p id="flow-detail-desc" class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                                    Sebelum transaksi dikomit ke database, backend Laravel memverifikasi dua kondisi krusial: ketersediaan stok aktual setiap item di gudang dan kecukupan nominal pembayaran pelanggan terhadap total tagihan.
+                                </p>
+                                <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                                    <i class="fa-solid fa-database text-blue-500"></i>
+                                    <span>Menjamin integritas data stok &amp; laporan keuangan harian UMKM.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. KEAHLIAN (INTERACTIVE CATEGORY FILTER) ==================== -->
+    <section id="keahlian" class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Kompetensi Lintas Bidang</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">Keahlian &amp; Kemampuan</h2>
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">Filter berdasarkan bidang keahlian untuk melihat kompetensi teknis, operasional, maupun bisnis.</p>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="reveal flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
+                <button onclick="filterSkills('all')" data-filter="all" class="skill-filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-800 dark:bg-emerald-500 text-white shadow-md transition-all">
+                    Semua Keahlian
+                </button>
+                <button onclick="filterSkills('it')" data-filter="it" class="skill-filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-all">
+                    <i class="fa-solid fa-code mr-1.5 text-blue-500"></i> IT &amp; Pengembangan
+                </button>
+                <button onclick="filterSkills('ga')" data-filter="ga" class="skill-filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition-all">
+                    <i class="fa-solid fa-clipboard-check mr-1.5 text-emerald-500"></i> Operasional &amp; GA
+                </button>
+                <button onclick="filterSkills('bisnis')" data-filter="bisnis" class="skill-filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-500 transition-all">
+                    <i class="fa-solid fa-store mr-1.5 text-amber-500"></i> Bisnis &amp; UMKM
+                </button>
+            </div>
+
+            <!-- Skills Grid (Rendered via JS) -->
+            <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Cards injected dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. PENDIDIKAN & SERTIFIKASI ==================== -->
+    <section id="pendidikan" class="py-16 md:py-24 bg-white dark:bg-navy-900/50 border-t border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Kredensial Akademik &amp; Profesional</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">Pendidikan &amp; Sertifikasi</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Left Column: Riwayat Pendidikan (5 cols) -->
+                <div class="reveal lg:col-span-5 space-y-5">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-blue-600/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </span>
+                        Riwayat Pendidikan
+                    </h3>
+
+                    <div class="space-y-4">
+                        <!-- UMB -->
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-blue-500/50 transition-colors">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <span class="text-xs font-bold text-blue-600 dark:text-cyan-400">2021 – 2025</span>
+                                    <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-0.5">Universitas Mercu Buana</h4>
+                                    <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">S1 Teknik Informatika</p>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-blue-900 text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+                                    UMB
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SMAN 3 Cibinong -->
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/50 transition-colors">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">2017 – 2020</span>
+                                    <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-0.5">SMAN 3 Cibinong</h4>
+                                    <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">Jurusan MIPA (Matematika dan Ilmu Pengetahuan Alam)</p>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-emerald-700 text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+                                    SMAN 3
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SMPN 4 Cibinong -->
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-500/50 transition-colors">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">2014 – 2017</span>
+                                    <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-0.5">SMPN 4 Cibinong</h4>
+                                    <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">Kabupaten Bogor</p>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-indigo-900 text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+                                    SMPN 4
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Sertifikasi & Penghargaan (7 cols) -->
+                <div class="reveal lg:col-span-7 space-y-5">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <i class="fa-solid fa-certificate"></i>
+                        </span>
+                        Sertifikasi &amp; Penghargaan Resmi
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Cert 1: BNSP -->
+                        <div onclick="showCertDetail('bnsp')" class="cursor-pointer group p-5 rounded-2xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">BNSP Nasional</span>
+                                    <span class="text-xs text-slate-400">30 Des 2024</span>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                                    Sertifikat Kompetensi Software Engineer
+                                </h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+                                    Kualifikasi: Perekayasa Perangkat Lunak (No. Reg. J.384.00443 2024) — LSP Universitas Mercu Buana.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                                <span>Klik untuk Detail Verifikasi</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </div>
+                        </div>
+
+                        <!-- Cert 2: MSIB SCM -->
+                        <div onclick="showCertDetail('msib')" class="cursor-pointer group p-5 rounded-2xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-700 dark:text-cyan-300 text-[11px] font-bold">MSIB Angkatan 5</span>
+                                    <span class="text-xs text-slate-400">01 Jul 2024</span>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
+                                    PT. Surya Citra Media, Tbk
+                                </h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+                                    Program SAIL Batch 5 Kampus Merdeka sebagai IT Helpdesk Support (16 Feb – 30 Jun 2024).
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-blue-600 dark:text-cyan-400">
+                                <span>Klik untuk Detail Verifikasi</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </div>
+                        </div>
+
+                        <!-- Cert 3: Formula E 2025 -->
+                        <div onclick="showCertDetail('fe2025')" class="cursor-pointer group p-5 rounded-2xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold">ABB FIA Formula E</span>
+                                    <span class="text-xs text-slate-400">21 Jun 2025</span>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                    Track Intervention Marshall
+                                </h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+                                    Season 11 Round 12 — 2025 Sarinah Jakarta E-Prix World Championship.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                                <span>Klik untuk Detail Verifikasi</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </div>
+                        </div>
+
+                        <!-- Cert 4: Formula E 2023 -->
+                        <div onclick="showCertDetail('fe2023')" class="cursor-pointer group p-5 rounded-2xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-[11px] font-bold">ABB FIA Formula E</span>
+                                    <span class="text-xs text-slate-400">3–4 Jun 2023</span>
+                                </div>
+                                <h4 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                                    Photograph Marshall
+                                </h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+                                    Season 9 Round 10 &amp; 11 — 2023 Jakarta E-Prix World Championship.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-cyan-600 dark:text-cyan-400">
+                                <span>Klik untuk Detail Verifikasi</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. KONTAK & FOOTER ==================== -->
+    <section id="kontak" class="py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-blue-950 text-white p-6 sm:p-10 lg:p-12 shadow-2xl border border-blue-800/60">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Contact Info (5 cols) -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+                        <div class="space-y-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+                                Mari Terhubung
+                            </span>
+                            <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                                Siap Berkontribusi di Tim &amp; Proyek Anda
+                            </h2>
+                            <p class="text-blue-200 text-sm sm:text-base leading-relaxed">
+                                Tertarik berdiskusi mengenai posisi <strong>IT Support</strong>, <strong>General Affair</strong>, pengembangan sistem web/POS, atau peluang kolaborasi bisnis? Silakan kirim pesan langsung melalui formulir ini.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4 text-sm">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-emerald-400 shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-blue-300">Domisili</span>
+                                    <span class="font-semibold">Cibinong, Kabupaten Bogor / Jabodetabek</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-cyan-400 shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-blue-300">Email Profesional</span>
+                                    <div class="flex items-center gap-2">
+                                        <span id="email-text" class="font-semibold">denaramadhaniputra@email.com</span>
+                                        <button onclick="copyEmail()" title="Salin Email" class="text-xs px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-cyan-300 transition-colors">
+                                            <i class="fa-regular fa-copy"></i> Salin
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-amber-400 shrink-0">
+                                    <i class="fa-solid fa-briefcase"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-blue-300">Bidang Utama</span>
+                                    <span class="font-semibold">IT Helpdesk &bull; General Affair &bull; Web Dev</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Contact Form (7 cols) -->
+                    <div class="lg:col-span-7 bg-white/10 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-white/15">
+                        <form id="contact-form" novalidate class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="sender-name" class="block text-xs font-semibold text-blue-100 mb-1.5">Nama Lengkap *</label>
+                                    <input type="text" id="sender-name" placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl bg-navy-950/60 border border-blue-400/30 text-white placeholder-blue-300/50 text-sm focus:outline-none focus:border-emerald-400">
+                                    <p id="err-name" class="hidden text-xs text-rose-300 mt-1"></p>
+                                </div>
+                                <div>
+                                    <label for="sender-email" class="block text-xs font-semibold text-blue-100 mb-1.5">Alamat Email *</label>
+                                    <input type="email" id="sender-email" placeholder="nama@perusahaan.com" class="w-full px-4 py-3 rounded-xl bg-navy-950/60 border border-blue-400/30 text-white placeholder-blue-300/50 text-sm focus:outline-none focus:border-emerald-400">
+                                    <p id="err-email" class="hidden text-xs text-rose-300 mt-1"></p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="sender-subject" class="block text-xs font-semibold text-blue-100 mb-1.5">Topik Keperluan</label>
+                                <select id="sender-subject" class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-blue-400/30 text-white text-sm focus:outline-none focus:border-emerald-400">
+                                    <option value="Rekrutmen IT Support / Helpdesk">Rekrutmen IT Support / Helpdesk</option>
+                                    <option value="Rekrutmen General Affair (GA)">Rekrutmen General Affair (GA)</option>
+                                    <option value="Pembuatan Website / Sistem POS UMKM">Pembuatan Website / Sistem POS UMKM</option>
+                                    <option value="Kolaborasi Event / Lainnya">Kolaborasi Event / Lainnya</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="sender-message" class="block text-xs font-semibold text-blue-100 mb-1.5">Pesan Anda *</label>
+                                <textarea id="sender-message" rows="4" placeholder="Tuliskan detail tawaran kerja, proyek, atau pertanyaan Anda..." class="w-full px-4 py-3 rounded-xl bg-navy-950/60 border border-blue-400/30 text-white placeholder-blue-300/50 text-sm focus:outline-none focus:border-emerald-400"></textarea>
+                                <p id="err-message" class="hidden text-xs text-rose-300 mt-1"></p>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Kirim Pesan Sekarang
+                            </button>
+
+                            <!-- Form Notification Banner -->
+                            <div id="form-notification" class="hidden p-4 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-200 text-xs sm:text-sm flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-lg mt-0.5 text-emerald-400"></i>
+                                <div>
+                                    <p class="font-bold">Pesan Berhasil Terkirim!</p>
+                                    <p id="form-notif-text" class="mt-0.5 text-emerald-100"></p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-200 dark:border-slate-800 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; <span id="current-year"></span> <strong>Dena Ramadhani Putra</strong>. Hak Cipta Dilindungi.</p>
+            <div class="flex items-center gap-5">
+                <a href="#hero" class="hover:text-emerald-500 transition-colors">Kembali ke Atas <i class="fa-solid fa-arrow-up ml-1"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DETAIL SERTIFIKAT & RINGKASAN CV ==================== -->
+    <div id="global-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+            <button onclick="closeGlobalModal()" aria-label="Tutup Modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-body">
+                <!-- Dynamic Modal Content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERAKTIVITAS ==================== -->
+    <script>
+        // 1. Set Tahun Dinamis
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 2. Dark / Light Mode Toggle
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlEl = document.documentElement;
+
+        // Cek preferensi tersimpan atau sistem
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlEl.classList.add('dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            if (isDark) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        });
+
+        // 3. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 4. Intersection Observer untuk Animasi Scroll
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 5. Data & Filter Keahlian Interaktif
+        const skillsData = [
+            // IT & Pengembangan
+            { title: 'IT Helpdesk & Troubleshooting', cat: 'it', label: 'IT & Pengembangan', icon: 'fa-headset', desc: 'Penanganan kendala perangkat keras, sistem operasi, aplikasi perkantoran, dan dukungan teknis pengguna.' },
+            { title: 'Instalasi OS & Jaringan Dasar', cat: 'it', label: 'IT & Pengembangan', icon: 'fa-network-wired', desc: 'Instalasi sistem operasi workstation, konfigurasi LAN/Wi-Fi dasar, serta pemeliharaan konektivitas kantor.' },
+            { title: 'Pengembangan Aplikasi Web (PHP/Laravel)', cat: 'it', label: 'IT & Pengembangan', icon: 'fa-laptop-code', desc: 'Perancangan dan pembuatan aplikasi web dinamis menggunakan arsitektur MVC dengan PHP dan Laravel.' },
+            { title: 'Database Dasar', cat: 'it', label: 'IT & Pengembangan', icon: 'fa-database', desc: 'Perancangan skema tabel relasional, manajemen query SQL, dan pencatatan riwayat transaksi.' },
+            { title: 'Perancangan Sistem POS', cat: 'it', label: 'IT & Pengembangan', icon: 'fa-cash-register', desc: 'Analisis alur kasir, manajemen inventaris, validasi pembayaran, dan pelaporan penjualan UMKM.' },
+            // Operasional & GA
+            { title: 'Manajemen Fasilitas & Inventaris', cat: 'ga', label: 'Operasional & GA', icon: 'fa-boxes-stacked', desc: 'Pengelolaan aset kantor, pemantauan ketersediaan perlengkapan, dan pemeliharaan sarana kerja.' },
+            { title: 'Administrasi Perkantoran', cat: 'ga', label: 'Operasional & GA', icon: 'fa-folder-open', desc: 'Pengarsipan dokumen operasional, pencatatan kebutuhan divisi, serta tata kelola administrasi harian.' },
+            { title: 'Dokumentasi Operasional', cat: 'ga', label: 'Operasional & GA', icon: 'fa-file-signature', desc: 'Penyusunan laporan kegiatan operasional, SOP teknis, dan dokumentasi evaluasi kerja.' },
+            { title: 'Manajemen Event', cat: 'ga', label: 'Operasional & GA', icon: 'fa-calendar-check', desc: 'Koordinasi lapangan, pengaturan alur peserta/media, dan eksekusi operasional pada ajang berskala besar.' },
+            { title: 'Kepengurusan Organisasi & Keselamatan Lapangan', cat: 'ga', label: 'Operasional & GA', icon: 'fa-shield-halved', desc: 'Kepatuhan standar keselamatan lintasan (FIA Track Intervention) serta kepemimpinan koordinasi tim.' },
+            // Bisnis
+            { title: 'Manajemen Usaha Mikro (UMKM)', cat: 'bisnis', label: 'Bisnis & UMKM', icon: 'fa-store', desc: 'Perintisan operasional bisnis dari nol, pengelolaan arus kas harian, dan efisiensi stok barang.' },
+            { title: 'Branding & Desain Kemasan Produk', cat: 'bisnis', label: 'Bisnis & UMKM', icon: 'fa-palette', desc: 'Perancangan identitas visual produk UMKM dan desain kemasan yang menarik serta siap dipasarkan.' }
+        ];
+
+        function renderSkills(filter = 'all') {
+            const grid = document.getElementById('skills-grid');
+            const filtered = filter === 'all' ? skillsData : skillsData.filter(s => s.cat === filter);
+
+            grid.innerHTML = filtered.map(skill => {
+                let badgeColor = 'bg-blue-500/10 text-blue-700 dark:text-cyan-300';
+                let iconColor = 'text-blue-600 dark:text-cyan-400 bg-blue-500/10';
+                if (skill.cat === 'ga') {
+                    badgeColor = 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300';
+                    iconColor = 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10';
+                } else if (skill.cat === 'bisnis') {
+                    badgeColor = 'bg-amber-500/10 text-amber-700 dark:text-amber-300';
+                    iconColor = 'text-amber-600 dark:text-amber-400 bg-amber-500/10';
+                }
+
+                return `
+                    <div class="p-5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl ${iconColor} flex items-center justify-center text-lg">
+                                <i class="fa-solid ${skill.icon}"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${badgeColor}">${skill.label}</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">${skill.title}</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">${skill.desc}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterSkills(category) {
+            document.querySelectorAll('.skill-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'skill-filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-800 dark:bg-emerald-500 text-white shadow-md transition-all';
+                } else {
+                    btn.className = 'skill-filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-all';
+                }
+            });
+            renderSkills(category);
+        }
+        renderSkills('all');
+
+        // 6. Project Tab Switcher & Mini POS Simulator
+        function switchProjectTab(tab) {
+            const previewEl = document.getElementById('proj-content-preview');
+            const flowEl = document.getElementById('proj-content-flowchart');
+            const btnPreview = document.getElementById('tab-btn-preview');
+            const btnFlow = document.getElementById('tab-btn-flowchart');
+
+            if (tab === 'preview') {
+                previewEl.classList.remove('hidden');
+                flowEl.classList.add('hidden');
+                btnPreview.className = 'proj-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-navy-800 text-navy-900 dark:text-white shadow-sm transition-all';
+                btnFlow.className = 'proj-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+            } else {
+                previewEl.classList.add('hidden');
+                flowEl.classList.remove('hidden');
+                btnFlow.className = 'proj-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-navy-800 text-navy-900 dark:text-white shadow-sm transition-all';
+                btnPreview.className = 'proj-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+            }
+        }
+
+        // Mini POS Logic
+        const posCatalog = [
+            { id: 1, name: 'Kopi Sachet Susu (Renceng)', price: 15000, stock: 8 },
+            { id: 2, name: 'Beras Premium 1 Kg', price: 14000, stock: 5 },
+            { id: 3, name: 'Minyak Goreng Pouch 1L', price: 18000, stock: 3 }
+        ];
+        let posCart = [];
+        let totalDailySales = 25000;
+        let totalDailyTrx = 1;
+
+        function formatRupiah(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        function renderPosProducts() {
+            const list = document.getElementById('pos-products-list');
+            list.innerHTML = posCatalog.map(item => `
+                <button onclick="addToPosCart(${item.id})" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-navy-900 hover:bg-emerald-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-left transition-colors">
+                    <div>
+                        <span class="text-xs font-bold text-slate-800 dark:text-white block">${item.name}</span>
+                        <span class="text-[11px] text-slate-500 dark:text-slate-400">Stok tersedia: <strong class="${item.stock <= 2 ? 'text-rose-500' : 'text-emerald-600 dark:text-emerald-400'}">${item.stock}</strong></span>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold">+ ${formatRupiah(item.price)}</span>
+                </button>
+            `).join('');
+        }
+
+        function addToPosCart(id) {
+            const product = posCatalog.find(p => p.id === id);
+            const inCartQty = posCart.filter(c => c.id === id).length;
+            const fb = document.getElementById('pos-feedback');
+
+            if (inCartQty >= product.stock) {
+                fb.className = 'mt-3 p-3 rounded-xl text-xs font-medium bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30';
+                fb.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> Validasi Stok: Stok <strong>${product.name}</strong> tidak mencukupi!`;
+                fb.classList.remove('hidden');
+                return;
+            }
+            fb.classList.add('hidden');
+            posCart.push(product);
+            updatePosCartUI();
+        }
+
+        function updatePosCartUI() {
+            const total = posCart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('pos-cart-count').textContent = `${posCart.length} item`;
+            document.getElementById('pos-cart-total').textContent = formatRupiah(total);
+        }
+
+        function resetPosCart() {
+            posCart = [];
+            document.getElementById('pos-cash-input').value = '';
+            document.getElementById('pos-feedback').classList.add('hidden');
+            updatePosCartUI();
+        }
+
+        function processPosCheckout() {
+            const fb = document.getElementById('pos-feedback');
+            const total = posCart.reduce((sum, item) => sum + item.price, 0);
+            const cash = parseInt(document.getElementById('pos-cash-input').value || '0', 10);
+
+            if (posCart.length === 0) {
+                fb.className = 'mt-3 p-3 rounded-xl text-xs font-medium bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30';
+                fb.innerHTML = `<i class="fa-solid fa-circle-info mr-1"></i> Keranjang masih kosong. Pilih produk terlebih dahulu.`;
+                fb.classList.remove('hidden');
+                return;
+            }
+
+            if (cash < total) {
+                fb.className = 'mt-3 p-3 rounded-xl text-xs font-medium bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30';
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Validasi Gagal: Nominal uang tunai (${formatRupiah(cash)}) kurang dari total tagihan (${formatRupiah(total)}).`;
+                fb.classList.remove('hidden');
+                return;
+            }
+
+            // Kurangi stok
+            posCart.forEach(cItem => {
+                const prod = posCatalog.find(p => p.id === cItem.id);
+                if (prod) prod.stock -= 1;
+            });
+
+            const change = cash - total;
+            totalDailySales += total;
+            totalDailyTrx += 1;
+            const lowStockCount = posCatalog.filter(p => p.stock <= 2).length;
+
+            // Update Dashboard Mockup
+            document.getElementById('pos-stat-sales').textContent = formatRupiah(totalDailySales);
+            document.getElementById('pos-stat-trx').textContent = totalDailyTrx;
+            document.getElementById('pos-stat-low').textContent = lowStockCount;
+            if (lowStockCount > 0) {
+                document.getElementById('pos-stat-low').className = 'text-sm font-extrabold text-amber-500 mt-1 block';
+            }
+
+            const invCode = 'INV-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.floor(1000 + Math.random()*9000);
+            const tableBody = document.getElementById('pos-trx-table');
+            const newRow = document.createElement('tr');
+            newRow.className = 'bg-emerald-50/70';
+            newRow.innerHTML = `
+                <td class="py-1.5 font-mono text-slate-800 font-semibold">${invCode}</td>
+                <td class="py-1.5 text-slate-600">Tunai</td>
+                <td class="py-1.5 font-bold text-right text-emerald-700">${formatRupiah(total)}</td>
+            `;
+            tableBody.prepend(newRow);
+
+            fb.className = 'mt-3 p-3 rounded-xl text-xs font-medium bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30';
+            fb.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Transaksi <strong>${invCode}</strong> Sukses! Kembalian: <strong>${formatRupiah(change)}</strong>. Stok otomatis berkurang.`;
+            fb.classList.remove('hidden');
+
+            posCart = [];
+            document.getElementById('pos-cash-input').value = '';
+            updatePosCartUI();
+            renderPosProducts();
+        }
+        renderPosProducts();
+
+        // Flowchart Interactive Steps
+        const flowSteps = [
+            { badge: 'Tahap 1 — Inisiasi Kasir', title: 'Kasir Buka Menu Kasir', desc: 'Pengguna masuk ke modul penjualan POS untuk memulai sesi transaksi baru dengan antarmuka kasir yang cepat dan responsif.' },
+            { badge: 'Tahap 2 — Input Item', title: 'Scan Barcode / Cari Produk & Masuk Keranjang', desc: 'Kasir memindai barcode atau mencari nama produk secara instan, lalu sistem menambahkan item beserta harga satuan ke daftar keranjang belanja.' },
+            { badge: 'Tahap 3 — Penyesuaian', title: 'Ubah Kuantitas & Klik Tombol Bayar', desc: 'Kasir dapat menyesuaikan jumlah pembelian per barang sebelum menekan tombol Bayar untuk menghitung total tagihan secara otomatis.' },
+            { badge: 'Tahap 4 — Pembayaran', title: 'Input Nominal Uang & Metode Pembayaran', desc: 'Kasir menginput jumlah uang tunai yang diterima dari pelanggan dan memilih metode pembayaran yang digunakan.' },
+            { badge: 'Tahap 5 — Validasi Inti', title: 'Validasi Sistem: Stok Cukup & Uang Cukup?', desc: 'Sebelum transaksi dikomit ke database, backend Laravel memverifikasi dua kondisi krusial: ketersediaan stok aktual setiap item di gudang dan kecukupan nominal pembayaran pelanggan terhadap total tagihan.' },
+            { badge: 'Cabang Kondisi TIDAK', title: 'Tampilkan Pesan Error & Kembali Input', desc: 'Jika stok barang habis atau nominal uang bayar kurang dari total belanja, sistem menolak transaksi, menampilkan peringatan error, dan mengarahkan kasir memperbaiki input.' },
+            { badge: 'Cabang Kondisi YA', title: 'Simpan Transaksi & Snapshot Harga', desc: 'Jika validasi lolos, sistem menyimpan data transaksi beserta snapshot harga saat transaksi terjadi agar riwayat laporan tetap akurat meski harga barang berubah di masa depan.' },
+            { badge: 'Tahap 6 — Finalisasi', title: 'Kurangi Stok, Catat Mutasi & Cetak Struk', desc: 'Sistem otomatis mengurangi jumlah stok barang, mencatat riwayat mutasi inventaris, menghitung uang kembalian, dan mencetak struk transaksi selesai.' }
+        ];
+
+        function selectFlowStep(idx) {
+            const step = flowSteps[idx];
+            document.getElementById('flow-detail-badge').textContent = step.badge;
+            document.getElementById('flow-detail-title').textContent = step.title;
+            document.getElementById('flow-detail-desc').textContent = step.desc;
+        }
+
+        // 7. Modal Sertifikat & Ringkasan CV
+        const certDetails = {
+            bnsp: {
+                tag: 'Sertifikasi Kompetensi Nasional (BNSP)',
+                title: 'Perekayasa Perangkat Lunak (Software Engineer)',
+                issuer: 'Badan Nasional Sertifikasi Profesi — LSP Universitas Mercu Buana',
+                date: 'Jakarta, 30 Desember 2024 (Berlaku 3 Tahun)',
+                reg: 'No. Reg. J.384.00443 2024 | No. Sertifikat 62019.2512.0000455.2024',
+                desc: 'Dinyatakan kompeten pada bidang Teknik Informatika dengan kualifikasi Perekayasa Perangkat Lunak (Software Engineer) melalui uji kompetensi standar nasional BNSP.'
+            },
+            msib: {
+                tag: 'Magang & Studi Independen Bersertifikat (MSIB)',
+                title: 'IT Helpdesk Support — PT. Surya Citra Media, Tbk',
+                issuer: 'Kemendikbudristek Kampus Merdeka & PT. Surya Citra Media, Tbk (SCM)',
+                date: '16 Februari – 30 Juni 2024 (Sertifikat: 1 Juli 2024)',
+                reg: 'ID Kegiatan: 9067322 — Peserta MSIB Angkatan 5 / SAIL Batch 5',
+                desc: 'Menyelesaikan tugas magang industri di PT. Surya Citra Media, Tbk pada posisi IT Helpdesk Support dengan fokus dukungan teknis infrastruktur IT dan pengguna korporat.'
+            },
+            fe2025: {
+                tag: 'ABB FIA Formula E World Championship',
+                title: 'Track Intervention Marshall — 2025 Sarinah Jakarta E-Prix',
+                issuer: 'FIA Formula E & Ikatan Motor Indonesia (IMI)',
+                date: '21 Juni 2025 (Season 11 Round 12)',
+                reg: 'Certificate of Participation — Track Intervention',
+                desc: 'Berpartisipasi aktif sebagai petugas Track Intervention pada kejuaraan dunia balap mobil listrik ABB FIA Formula E Round 12 di Jakarta.'
+            },
+            fe2023: {
+                tag: 'ABB FIA Formula E World Championship',
+                title: 'Photograph Marshall — 2023 Jakarta E-Prix',
+                issuer: 'FIA Formula E & Ikatan Motor Indonesia (IMI)',
+                date: '3–4 Juni 2023 (Season 9 Round 10 & 11)',
+                reg: 'Certificate of Participation — Photograph Marshall',
+                desc: 'Bertugas sebagai Photograph Marshall dalam memastikan keselamatan dan koordinasi media di area lintasan kejuaraan dunia ABB FIA Formula E Jakarta E-Prix 2023.'
+            }
+        };
+
+        function showCertDetail(key) {
+            const data = certDetails[key];
+            const body = document.getElementById('modal-body');
+            body.innerHTML = `
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-3">${data.tag}</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">${data.title}</h3>
+                <div class="mt-4 space-y-2.5 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+                    <p><span class="text-slate-500 dark:text-slate-400 font-medium">Penerbit:</span> <strong class="text-slate-800 dark:text-white">${data.issuer}</strong></p>
+                    <p><span class="text-slate-500 dark:text-slate-400 font-medium">Tanggal:</span> <strong class="text-slate-800 dark:text-white">${data.date}</strong></p>
+                    <p><span class="text-slate-500 dark:text-slate-400 font-medium">Nomor / ID:</span> <span class="font-mono text-blue-600 dark:text-cyan-400">${data.reg}</span></p>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">${data.desc}</p>
+                <div class="mt-6 flex justify-end">
+                    <button onclick="closeGlobalModal()" class="px-5 py-2.5 rounded-xl bg-navy-800 dark:bg-emerald-500 text-white text-xs sm:text-sm font-bold">Tutup Detail</button>
+                </div>
+            `;
+            openGlobalModal();
+        }
+
+        function openCvModal() {
+            const body = document.getElementById('modal-body');
+            body.innerHTML = `
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-700 text-white font-display font-extrabold flex items-center justify-center text-lg">DR</div>
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Dena Ramadhani Putra</h3>
+                        <p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">IT Support &amp; General Affair | Web Developer | Entrepreneur</p>
+                    </div>
+                </div>
+                <div class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 border-y border-slate-200 dark:border-slate-700 py-4">
+                    <div>
+                        <h4 class="font-bold text-slate-900 dark:text-white">Pendidikan Terakhir</h4>
+                        <p>S1 Teknik Informatika — Universitas Mercu Buana (2021 – 2025)</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 dark:text-white">Pengalaman Utama</h4>
+                        <ul class="list-disc list-inside space-y-1 mt-1">
+                            <li>General Affair (Intern) — PT. Kasakata Kimia (Agu 2026 – Feb 2027)</li>
+                            <li>Track Intervention &amp; Photograph Marshall — Formula E Jakarta E-Prix (2023 &amp; 2025)</li>
+                            <li>IT Helpdesk Support (Intern MSIB) — PT. Surya Citra Media, Tbk (Feb – Jun 2024)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 dark:text-white">Sertifikasi Unggulan</h4>
+                        <p>Sertifikat Kompetensi BNSP — Perekayasa Perangkat Lunak (Software Engineer)</p>
+                    </div>
+                </div>
+                <div class="mt-5 flex flex-wrap justify-end gap-2.5">
+                    <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700">
+                        <i class="fa-solid fa-print mr-1.5"></i> Cetak / Simpan PDF
+                    </button>
+                    <a href="#kontak" onclick="closeGlobalModal()" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-white text-xs font-bold hover:bg-emerald-600">
+                        Hubungi Dena
+                    </a>
+                </div>
+            `;
+            openGlobalModal();
+        }
+
+        function openGlobalModal() {
+            const modal = document.getElementById('global-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGlobalModal() {
+            const modal = document.getElementById('global-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('global-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'global-modal') closeGlobalModal();
+        });
+
+        // 8. Copy Email Helper (menggunakan document.execCommand('copy') sesuai kompatibilitas iframe)
+        function copyEmail() {
+            const emailText = document.getElementById('email-text').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const notif = document.getElementById('form-notification');
+            const notifText = document.getElementById('form-notif-text');
+            notifText.textContent = `Alamat email ${emailText} telah disalin ke clipboard.`;
+            notif.classList.remove('hidden');
+            setTimeout(() => notif.classList.add('hidden'), 3500);
+        }
+
+        // 9. Validasi Form Kontak Interaktif
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const email = document.getElementById('sender-email').value.trim();
+            const subject = document.getElementById('sender-subject').value;
+            const message = document.getElementById('sender-message').value.trim();
+
+            const errName = document.getElementById('err-name');
+            const errEmail = document.getElementById('err-email');
+            const errMessage = document.getElementById('err-message');
+
+            let isValid = true;
+            errName.classList.add('hidden');
+            errEmail.classList.add('hidden');
+            errMessage.classList.add('hidden');
+
+            if (name.length < 2) {
+                errName.textContent = 'Harap masukkan nama lengkap Anda.';
+                errName.classList.remove('hidden');
+                isValid = false;
+            }
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                errEmail.textContent = 'Harap masukkan alamat email yang valid.';
+                errEmail.classList.remove('hidden');
+                isValid = false;
+            }
+            if (message.length < 10) {
+                errMessage.textContent = 'Pesan minimal terdiri dari 10 karakter.';
+                errMessage.classList.remove('hidden');
+                isValid = false;
+            }
+
+            if (isValid) {
+                const notif = document.getElementById('form-notification');
+                const notifText = document.getElementById('form-notif-text');
+                notifText.textContent = `Terima kasih ${name}! Pesan Anda terkait "${subject}" telah dicatat dan akan segera ditinjau oleh Dena Ramadhani Putra.`;
+                notif.classList.remove('hidden');
+                this.reset();
+            }
+        });
+    </script>
+</body>
+</html>
